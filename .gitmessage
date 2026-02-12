@@ -1,0 +1,36 @@
+# Commit Message Template
+# 
+# Format: <type>(<scope>): <subject>
+# 
+# Types:
+#   feat     - New feature
+#   fix      - Bug fix
+#   docs     - Documentation changes
+#   style    - Formatting, missing semicolons, etc
+#   refactor - Code refactoring
+#   perf     - Performance improvements
+#   test     - Adding or updating tests
+#   chore    - Build process, dependencies, etc
+#
+# Scope: optional, describes area of change (e.g., cache, tools)
+#
+# Subject: brief description (imperative mood, no period)
+
+# Body (separated by blank line):
+# - Explain WHAT and WHY (not HOW)
+# - Wrap at 72 characters
+# - Use bullet points for multiple changes
+
+# Footer (optional):
+# - Reference issues: Closes #123, Fixes #456
+# - Breaking changes: BREAKING CHANGE: description
+
+# Example:
+# feat(tools): add adk_cache_update tool
+#
+# Add tool to clone/update ADK repository caches for offline
+# reference. Supports force update and automatic staleness checks.
+#
+# - Clone adk-docs, adk-python, adk-samples repos
+# - Skip update if cache is less than 24h old
+# - Support force=true to override staleness check
