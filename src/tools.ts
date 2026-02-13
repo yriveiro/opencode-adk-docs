@@ -149,11 +149,22 @@ export function createTools(cache: CacheManagerInterface, $: ShellExecutor) {
       args: {
         query: tool.schema.string().describe("Search query (e.g. 'LlmAgent', 'callback', 'tool')"),
         repo: tool.schema
-          .enum(["adk-docs", "adk-python", "adk-samples"])
+          .union([
+            tool.schema.literal("adk-docs"),
+            tool.schema.literal("adk-python"),
+            tool.schema.literal("adk-samples"),
+          ])
           .optional()
           .describe("Restrict search to a specific repository"),
         kind: tool.schema
-          .enum(["class", "function", "method", "doc-section", "sample", "code-example"])
+          .union([
+            tool.schema.literal("class"),
+            tool.schema.literal("function"),
+            tool.schema.literal("method"),
+            tool.schema.literal("doc-section"),
+            tool.schema.literal("sample"),
+            tool.schema.literal("code-example"),
+          ])
           .optional()
           .describe("Filter results by entry kind"),
         limit: tool.schema
@@ -181,7 +192,11 @@ export function createTools(cache: CacheManagerInterface, $: ShellExecutor) {
         "Use this after adk_search to view the full content of a search result.",
       args: {
         repo: tool.schema
-          .enum(["adk-docs", "adk-python", "adk-samples"])
+          .union([
+            tool.schema.literal("adk-docs"),
+            tool.schema.literal("adk-python"),
+            tool.schema.literal("adk-samples"),
+          ])
           .describe("Which repository to read from"),
         path: tool.schema.string().describe("Relative file path within the repository"),
         anchor: tool.schema
