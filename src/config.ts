@@ -2,7 +2,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /** Root directory for cached ADK repositories. */
-export const CACHE_ROOT = join(homedir(), ".cache", "opencode", "adk-docs");
+export const CACHE_ROOT = join(homedir(), ".cache", "opencode", "plugins", "adk-docs");
 
 /** ADK GitHub repositories to cache. */
 export const REPOS = [
